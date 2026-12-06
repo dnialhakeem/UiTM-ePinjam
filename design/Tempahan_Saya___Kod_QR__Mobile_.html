@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tempahan Saya · BK-2026-000012 | UiTM ePinjam</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#3d2400",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1d192b",
+            "tertiary-container": "#5b3800",
+            "on-surface-variant": "#494551",
+            "surface": "#fdf7ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdea8",
+            "outline-variant": "#cbc4d2",
+            "on-tertiary-container": "#d5a262",
+            "on-tertiary-fixed-variant": "#633f06",
+            "surface-base": "#F6F4FA",
+            "surface-container-low": "#f8f1ff",
+            "on-primary-container": "#ba9cf8",
+            "text-secondary": "#5E5873",
+            "background": "#fdf7ff",
+            "on-primary-fixed": "#25005a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#52358a",
+            "tertiary-fixed-dim": "#f3bd7a",
+            "primary": "#34146c",
+            "tertiary-fixed": "#ffddb7",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#eaddff",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-secondary-container": "#6f4e00",
+            "surface-container": "#f2ebff",
+            "outline": "#7b7582",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e7dff8",
+            "success": "#1E8E3E",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#e7dff8",
+            "secondary-fixed-dim": "#fabc3e",
+            "on-secondary-fixed": "#271900",
+            "danger": "#C5221F",
+            "surface-dim": "#ded6ef",
+            "inverse-surface": "#322e41",
+            "surface-container-high": "#ede4fe",
+            "on-background": "#1d192b",
+            "secondary": "#7c5800",
+            "inverse-primary": "#d2bbff",
+            "primary-container": "#4b2e83",
+            "secondary-container": "#fdbf40",
+            "surface-tint": "#6b4ea4",
+            "warning": "#E37400",
+            "on-error": "#ffffff",
+            "primary-hover": "#3A2268",
+            "surface-bright": "#fdf7ff",
+            "inverse-on-surface": "#f5eeff",
+            "primary-fixed-dim": "#d2bbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-lg": "1.5rem",
+            "margin-lg": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ambient-mesh {
+      background-image:
+        radial-gradient(at 10% 5%, rgba(75, 46, 131, 0.10) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(224, 165, 38, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 80%, rgba(186, 156, 248, 0.14) 0px, transparent 55%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 32px rgba(31, 27, 45, 0.06);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-base text-on-surface ambient-mesh min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-2 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-md dark:shadow-none">
+<div class="flex items-center gap-2">
+<a aria-label="Kembali" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">school</span>
+<h1 class="font-title-md text-title-md font-extrabold tracking-tight text-primary dark:text-inverse-primary">Tempahan Saya</h1>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<!-- BM / EN Toggle -->
+<div aria-label="Penukar Bahasa" class="flex items-center bg-surface-container/80 rounded-full p-0.5 min-h-[36px]" role="group">
+<button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all duration-200" id="lang-bm" onclick="setLang('BM')" type="button">BM</button>
+<button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all duration-200" id="lang-en" onclick="setLang('EN')" type="button">EN</button>
+</div>
+<button aria-label="Notifikasi" class="relative flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-28 space-y-4">
+<!-- Top Summary Card -->
+<section class="glass-card rounded-xl p-4 space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-text-secondary">Rujukan Tempahan</p>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">BK-2026-000012</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          DILULUSKAN (APPROVED)
+        </span>
+</div>
+<div class="h-px bg-outline-variant/40"></div>
+<div class="space-y-2">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5">apartment</span>
+<div>
+<p class="font-label-sm text-label-sm text-text-secondary">Unit</p>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">PTAR · Perpustakaan Tun Abdul Razak</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5">celebration</span>
+<div>
+<p class="font-label-sm text-label-sm text-text-secondary">Program</p>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Hari Keluarga FSKM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Prominent Frosted Glass QR & Pickup Code Card -->
+<section class="glass-card rounded-xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-secondary-container/15 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+        Pas Pengambilan Digital
+      </div>
+<!-- Crisp QR Code Container -->
+<div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm border border-outline-variant/30 mb-4">
+<svg aria-label="Kod QR Tempahan BK-2026-000012" class="w-44 h-44 text-on-surface" fill="currentColor" viewbox="0 0 100 100">
+<!-- Top-Left Finder -->
+<path d="M6,6 h26 v26 h-26 z M11,11 v16 h16 v-16 z M15,15 h8 v8 h-8 z"></path>
+<!-- Top-Right Finder -->
+<path d="M68,6 h26 v26 h-26 z M73,11 v16 h16 v-16 z M77,15 h8 v8 h-8 z"></path>
+<!-- Bottom-Left Finder -->
+<path d="M6,68 h26 v26 h-26 z M11,73 v16 h16 v-16 z M15,77 h8 v8 h-8 z"></path>
+<!-- Timing & Data Modules -->
+<rect height="5" width="5" x="38" y="6"></rect>
+<rect height="5" width="5" x="48" y="6"></rect>
+<rect height="5" width="5" x="58" y="6"></rect>
+<rect height="5" width="10" x="38" y="16"></rect>
+<rect height="5" width="10" x="53" y="16"></rect>
+<rect height="5" width="5" x="38" y="26"></rect>
+<rect height="5" width="10" x="48" y="26"></rect>
+<rect height="5" width="5" x="6" y="38"></rect>
+<rect height="5" width="10" x="16" y="38"></rect>
+<rect height="5" width="10" x="31" y="38"></rect>
+<rect height="5" width="5" x="48" y="38"></rect>
+<rect height="5" width="10" x="58" y="38"></rect>
+<rect height="5" width="5" x="73" y="38"></rect>
+<rect height="5" width="11" x="83" y="38"></rect>
+<rect height="5" width="10" x="6" y="48"></rect>
+<rect height="5" width="5" x="21" y="48"></rect>
+<rect height="5" width="15" x="38" y="48"></rect>
+<rect height="5" width="5" x="58" y="48"></rect>
+<rect height="5" width="10" x="68" y="48"></rect>
+<rect height="5" width="6" x="88" y="48"></rect>
+<rect height="5" width="5" x="6" y="58"></rect>
+<rect height="5" width="5" x="16" y="58"></rect>
+<rect height="5" width="10" x="26" y="58"></rect>
+<rect height="5" width="10" x="43" y="58"></rect>
+<rect height="5" width="10" x="58" y="58"></rect>
+<rect height="5" width="5" x="73" y="58"></rect>
+<rect height="5" width="11" x="83" y="58"></rect>
+<rect height="5" width="5" x="38" y="68"></rect>
+<rect height="5" width="10" x="48" y="68"></rect>
+<rect height="5" width="10" x="63" y="68"></rect>
+<rect height="5" width="5" x="78" y="68"></rect>
+<rect height="5" width="6" x="88" y="68"></rect>
+<rect height="5" width="10" x="38" y="78"></rect>
+<rect height="5" width="5" x="53" y="78"></rect>
+<rect height="5" width="5" x="68" y="78"></rect>
+<rect height="5" width="10" x="78" y="78"></rect>
+<rect height="6" width="5" x="38" y="88"></rect>
+<rect height="6" width="15" x="48" y="88"></rect>
+<rect height="6" width="10" x="68" y="88"></rect>
+<rect height="6" width="11" x="83" y="88"></rect>
+</svg>
+</div>
+<div class="bg-primary-fixed/60 border border-primary-fixed-dim/50 rounded-xl px-4 py-2.5 mb-2 w-full">
+<p class="font-title-md text-title-md font-bold text-primary tracking-wide">Kod Pengambilan: 482915</p>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Sila tunjukkan kod QR ini di kaunter PTAR</p>
+</section>
+<!-- Approval Timeline (Garis Masa Kelulusan) -->
+<section class="glass-card rounded-xl p-4 space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">timeline</span>
+<h3 class="font-title-md text-title-md text-on-surface">Garis Masa Kelulusan</h3>
+</div>
+<ol class="relative space-y-3.5 pl-1">
+<!-- Step 1 -->
+<li class="relative flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-success/15 text-success font-label-sm text-label-sm shrink-0">✓</span>
+<div class="w-0.5 h-6 bg-success/30 mt-1"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pt-0.5">
+<span class="font-semibold">Dihantar</span> — 05 Dis, 10:12 (Aiman)
+          </p>
+</li>
+<!-- Step 2 -->
+<li class="relative flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-success/15 text-success font-label-sm text-label-sm shrink-0">✓</span>
+<div class="w-0.5 h-6 bg-success/30 mt-1"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pt-0.5">
+<span class="font-semibold">Diendors</span> — 05 Dis, 14:30 (Dr. Hazwani)
+          </p>
+</li>
+<!-- Step 3 -->
+<li class="relative flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-success/15 text-success font-label-sm text-label-sm shrink-0">✓</span>
+<div class="w-0.5 h-6 bg-outline-variant mt-1"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface pt-0.5">
+<span class="font-semibold">Diluluskan</span> — 06 Dis, 09:05 (Pn. Norliza)
+          </p>
+</li>
+<!-- Step 4 -->
+<li class="relative flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm shrink-0">○</span>
+<div class="w-0.5 h-6 bg-outline-variant mt-1"></div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary pt-0.5">
+<span class="font-semibold text-on-surface">Ambil Peralatan</span> — 12 Dis, 08:30–16:30
+          </p>
+</li>
+<!-- Step 5 -->
+<li class="relative flex items-start gap-3">
+<div class="flex flex-col items-center">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm shrink-0">○</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary pt-0.5">
+<span class="font-semibold text-on-surface">Pulang Sebelum</span> — 13 Dis, 16:30
+          </p>
+</li>
+</ol>
+</section>
+<!-- Item List (Senarai Peralatan) -->
+<section class="glass-card rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">speaker</span>
+<h3 class="font-title-md text-title-md text-on-surface">Senarai Peralatan</h3>
+</div>
+<span class="font-label-sm text-label-sm text-text-secondary">1 Item</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Sistem PA Mudah Alih ×1</p>
+</div>
+<span class="material-symbols-outlined text-success text-[20px]">check_circle</span>
+</div>
+</section>
+<!-- Bottom Actions -->
+<section class="space-y-2.5 pt-1">
+<button class="w-full min-h-[44px] px-4 py-3 rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+        Kongsi melalui WhatsApp
+      </button>
+<button class="w-full min-h-[44px] px-4 py-3 rounded-lg bg-surface-container-lowest/75 hover:bg-error-container/40 border border-danger/40 text-danger font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+        Batal Tempahan
+      </button>
+</section>
+</main>
+<!-- BottomNavBar (Tempahan active) -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-lg dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Katalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm mt-0.5">Senarai</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-primary dark:text-on-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-sm text-label-sm mt-0.5">Tempahan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profil</span>
+</a>
+</nav>
+<script>
+    function setLang(lang) {
+      const bmBtn = document.getElementById('lang-bm');
+      const enBtn = document.getElementById('lang-en');
+      if (lang === 'BM') {
+        bmBtn.className = 'px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all duration-200';
+        enBtn.className = 'px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all duration-200';
+      } else {
+        enBtn.className = 'px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all duration-200';
+        bmBtn.className = 'px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all duration-200';
+      }
+    }
+  </script>
+</body></html>

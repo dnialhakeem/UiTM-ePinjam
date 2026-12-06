@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UiTM ePinjam — Katalog Peralatan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#3d2400",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1d192b",
+            "tertiary-container": "#5b3800",
+            "on-surface-variant": "#494551",
+            "surface": "#fdf7ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdea8",
+            "outline-variant": "#cbc4d2",
+            "on-tertiary-container": "#d5a262",
+            "on-tertiary-fixed-variant": "#633f06",
+            "surface-base": "#F6F4FA",
+            "surface-container-low": "#f8f1ff",
+            "on-primary-container": "#ba9cf8",
+            "text-secondary": "#5E5873",
+            "background": "#fdf7ff",
+            "on-primary-fixed": "#25005a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#52358a",
+            "tertiary-fixed-dim": "#f3bd7a",
+            "primary": "#34146c",
+            "tertiary-fixed": "#ffddb7",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#eaddff",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-secondary-container": "#6f4e00",
+            "surface-container": "#f2ebff",
+            "outline": "#7b7582",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e7dff8",
+            "success": "#1E8E3E",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#e7dff8",
+            "secondary-fixed-dim": "#fabc3e",
+            "on-secondary-fixed": "#271900",
+            "danger": "#C5221F",
+            "surface-dim": "#ded6ef",
+            "inverse-surface": "#322e41",
+            "surface-container-high": "#ede4fe",
+            "on-background": "#1d192b",
+            "secondary": "#7c5800",
+            "inverse-primary": "#d2bbff",
+            "primary-container": "#4b2e83",
+            "secondary-container": "#fdbf40",
+            "surface-tint": "#6b4ea4",
+            "warning": "#E37400",
+            "on-error": "#ffffff",
+            "primary-hover": "#3A2268",
+            "surface-bright": "#fdf7ff",
+            "inverse-on-surface": "#f5eeff",
+            "primary-fixed-dim": "#d2bbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-lg": "1.5rem",
+            "margin-lg": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-card {
+      box-shadow: 0 8px 32px rgba(31, 27, 45, 0.06);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-base text-on-surface min-h-screen relative overflow-x-hidden pb-24">
+<!-- Ambient Mesh Gradients -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-primary-fixed/60 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-72 h-72 rounded-full bg-secondary-fixed/50 blur-3xl"></div>
+<div class="absolute bottom-16 left-1/4 w-64 h-64 rounded-full bg-primary-fixed-dim/30 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-2 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-md dark:shadow-none">
+<div class="flex items-center gap-2.5">
+<button aria-label="UiTM ePinjam" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</button>
+<span class="text-title-md font-title-md font-bold tracking-tight text-primary dark:text-inverse-primary">UiTM ePinjam</span>
+</div>
+<div class="flex items-center gap-1.5">
+<!-- BM / EN Toggle -->
+<button class="flex items-center gap-1 px-2.5 min-h-[44px] rounded-xl bg-surface-container/80 text-primary font-label-sm text-label-sm hover:bg-surface-container-high active:scale-[0.98] transition-all duration-200" id="lang-toggle" type="button">
+<span class="font-bold text-primary" id="lang-bm">BM</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant" id="lang-en">EN</span>
+</button>
+<!-- Notification Bell with Badge -->
+<button aria-label="Notifikasi" class="relative flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-danger ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-4 max-w-md mx-auto space-y-4">
+<!-- Page Title & Subtitle -->
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Katalog Peralatan</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">Pilih peralatan untuk tempahan program</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2.5 py-1 rounded-full">42 Item</span>
+</div>
+<!-- Search Bar -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input aria-label="Cari peralatan" class="w-full min-h-[44px] pl-11 pr-4 py-2.5 rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container shadow-sm transition-all" placeholder="Cari peralatan..." type="search"/>
+</div>
+<!-- Date Availability Picker -->
+<button class="w-full flex items-center justify-between px-3.5 min-h-[44px] rounded-xl bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 glass-card hover:bg-surface-container-lowest active:scale-[0.99] transition-all" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md text-on-surface">Tarikh: 12–13 Dis 2026</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container flex items-center gap-0.5">
+        Tukar
+        <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</span>
+</button>
+<!-- Horizontal Filter Chips: Unit -->
+<div class="space-y-2">
+<div aria-label="Tapis mengikut Unit" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group">
+<span class="font-label-sm text-label-sm text-text-secondary shrink-0">Unit:</span>
+<button class="filter-chip active shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all" data-filter="unit" type="button">Semua</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="unit" type="button">PTAR</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="unit" type="button">HEP</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="unit" type="button">Pusat Sukan</button>
+</div>
+<!-- Horizontal Filter Chips: Kategori -->
+<div aria-label="Tapis mengikut Kategori" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group">
+<span class="font-label-sm text-label-sm text-text-secondary shrink-0">Kategori:</span>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="kategori" type="button">AV</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="kategori" type="button">IT</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="kategori" type="button">Sukan</button>
+<button class="filter-chip shrink-0 min-h-[36px] px-3.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/75 backdrop-blur-md border border-outline-variant/50 text-on-surface-variant hover:text-primary transition-all" data-filter="kategori" type="button">Luar &amp; Acara</button>
+</div>
+</div>
+<!-- Equipment Cards List -->
+<section aria-label="Senarai Peralatan" class="space-y-4 pt-1">
+<!-- Card 1: Kanopi 10x10 kaki -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 glass-card p-4 space-y-3">
+<div class="flex gap-3.5">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="A clean, modern 10x10 foot white event canopy tent pitched on a sunlit university campus courtyard, photographed in bright natural daylight. The scene features soft lavender-tinted shadows and crisp architectural lines, matching a clean institutional light-mode aesthetic with subtle deep purple and gold campus banner accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfQ8bg5FIy5Z6qd-QWt3rWetRnHuwwgBn0_zSfGlIHHg89HgTXcnEfi-52jUiumBBJqRDChSzf6BMmoWaUJpXONmU74OK_luY9mpHPdH_wSeA4HORIqpP2P6_p2swCb86LdDsRieuPEaCb7sU-OfuPhBkZZ3JgyzU4-oOGWVOp5agWlvI-1L39JqxECDABhR59lyUo3bKfgRNTehtz4R7ig1AiKVZgLc3_4cUOrB4"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-primary-container">HEP · Luar &amp; Acara</p>
+<h2 class="font-title-md text-title-md text-on-surface truncate mt-0.5">Kanopi 10x10 kaki</h2>
+<p class="font-body-sm text-body-sm text-success font-medium mt-1">Tersedia: 14 / 20</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Max 10</span>
+<span class="px-2.5 py-1 rounded-full bg-success/10 text-success font-label-sm text-label-sm">Tiada endorsan</span>
+</div>
+<button class="add-to-list-btn w-full min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all" type="button">
+          + Tambah ke senarai
+        </button>
+</article>
+<!-- Card 2: Sistem PA Mudah Alih -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 glass-card p-4 space-y-3">
+<div class="flex gap-3.5">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="A sleek portable PA speaker system with a wireless microphone standing on a minimalist studio pedestal, illuminated by soft diffused daylight. The background is a clean, airy off-white and pale lavender gradient, evoking a modern corporate tech aesthetic with subtle deep purple and warm gold metallic highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB67oLfOCDo2g0J93zylRF0JwvKqd6SvDKKVjDbs4CGDMgVczOudl1o0WB1lxoYw5WM2PylGV_6kZrLREEoniAxXCNcjIvO8p-NdfiyplYiJOesTabz9EVtc_ls4uC0gNI5sLqMwS7ZDm2n-YOsp_bhAthhVtJPJpdFz8bbkoXRmEYImSO_S1c3sqCQvwx0XinCruQ5rmD1XVZFpjVo4hFtUNqIPvRw4jruzrorifs"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-primary-container">PTAR · AV</p>
+<h2 class="font-title-md text-title-md text-on-surface truncate mt-0.5">Sistem PA Mudah Alih</h2>
+<p class="font-body-sm text-body-sm text-warning font-medium mt-1">Tersedia: 3 / 5</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-warning/15 text-warning font-label-sm text-label-sm">Perlu Penasihat</span>
+<span class="px-2.5 py-1 rounded-full bg-danger/10 text-danger font-label-sm text-label-sm">Stok Rendah</span>
+</div>
+<button class="add-to-list-btn w-full min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all" type="button">
+          + Tambah ke senarai
+        </button>
+</article>
+<!-- Card 3: Projektor LCD 4K -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 glass-card p-4 space-y-3">
+<div class="flex gap-3.5">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="A high-end white 4K LCD projector resting on a clean frosted glass table in a bright modern university lecture room. Soft natural window light creates gentle reflections, set against a cohesive light-mode palette of crisp whites, soft lavender-grey, and subtle deep purple accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjrl4dwWabRmbW-nTarmucO7URof_3zTZmDuuyodZ4xbE0YWUTClswSIhz_EX9PPGo6Rq0ChFAzbVcdyOPupSt11TwUwRwdPYegTfNKTsNNOeIwfhI3oW8TPDONbK8HancQbxG8TOWGmdJhK_PQbtFZtSkYnXd1bXucTxYBllujcgFUoOrc0QPFB1MsvzojNrp3OS4Pdtb4zkWsKdiXLXYfst7U8yf4oYk6y1NWr8"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-primary-container">PTAR · IT</p>
+<h2 class="font-title-md text-title-md text-on-surface truncate mt-0.5">Projektor LCD 4K</h2>
+<p class="font-body-sm text-body-sm text-warning font-medium mt-1">Tersedia: 2 / 4</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-warning/15 text-warning font-label-sm text-label-sm">Perlu Penasihat</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Kelulusan Khas</span>
+</div>
+<button class="add-to-list-btn w-full min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all" type="button">
+          + Tambah ke senarai
+        </button>
+</article>
+<!-- Card 4: Kerusi Plastik (Set 50) -->
+<article class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 glass-card p-4 space-y-3">
+<div class="flex gap-3.5">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="Neatly stacked white plastic event chairs arranged in a bright, airy university hall with polished light floors. High-key natural lighting creates a clean, organized institutional atmosphere, harmonized with a soft lavender-tinted background and subtle deep purple architectural accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD15g2Fx-62sZZ7loyQQfE2OPTvVI0dWUAZZib5tiKavYYoc3QAYgWiM34JeDafsB5lcs36Ic8fEEvGK3-_103zDFvXFWqcPPoHI4dhR2LywN5KHi-5vjrwKHefBaGCmC17z53PrbAxBEMHa1qDeTc4eTcIg_K9XMQT72wlZaPrnIqS3YLnQ757WcqExhtrS8bE6YHsMJcEEmUqCxT56mAG4m6P2myp0O0eYeAQabA"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-primary-container">HEP · Luar &amp; Acara</p>
+<h2 class="font-title-md text-title-md text-on-surface truncate mt-0.5">Kerusi Plastik (Set 50)</h2>
+<p class="font-body-sm text-body-sm text-success font-medium mt-1">Tersedia: 150 / 300</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Max 150</span>
+</div>
+<button class="add-to-list-btn w-full min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all" type="button">
+          + Tambah ke senarai
+        </button>
+</article>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" id="toast">
+    Ditambah ke senarai
+  </div>
+<!-- BottomNavBar -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-lg dark:shadow-none">
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-primary dark:text-on-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-[0.98] transition-all duration-200" href="/catalogue">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Katalog</span>
+</a>
+<a class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-[0.98] transition-all duration-200" href="/list">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="hidden absolute top-1 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-[10px] leading-[18px] text-center" id="cart-badge">0</span>
+<span class="font-label-sm text-label-sm mt-0.5">Senarai</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-[0.98] transition-all duration-200" href="/bookings">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm mt-0.5">Tempahan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-primary dark:hover:text-inverse-primary rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-[0.98] transition-all duration-200" href="/profile">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">Profil</span>
+</a>
+</nav>
+<script>
+    // Filter chip toggle
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const group = chip.dataset.filter;
+        document.querySelectorAll(`.filter-chip[data-filter="${group}"]`).forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest/75', 'border', 'border-outline-variant/50', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-lowest/75', 'border', 'border-outline-variant/50', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+      });
+    });
+
+    // Add to list interaction
+    let cartCount = 0;
+    const cartBadge = document.getElementById('cart-badge');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    document.querySelectorAll('.add-to-list-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount += 1;
+        cartBadge.textContent = cartCount;
+        cartBadge.classList.remove('hidden');
+
+        toast.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0');
+        }, 1800);
+      });
+    });
+
+    // BM / EN toggle visual state
+    const langToggle = document.getElementById('lang-toggle');
+    const langBm = document.getElementById('lang-bm');
+    const langEn = document.getElementById('lang-en');
+    let isBm = true;
+    langToggle.addEventListener('click', () => {
+      isBm = !isBm;
+      langBm.className = isBm ? 'font-bold text-primary' : 'text-on-surface-variant';
+      langEn.className = !isBm ? 'font-bold text-primary' : 'text-on-surface-variant';
+    });
+  </script>
+</body></html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UiTM ePinjam — Papan Pemuka Pegawai &amp; Operasi Kaunter</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#3d2400",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1d192b",
+            "tertiary-container": "#5b3800",
+            "on-surface-variant": "#494551",
+            "surface": "#fdf7ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdea8",
+            "outline-variant": "#cbc4d2",
+            "on-tertiary-container": "#d5a262",
+            "on-tertiary-fixed-variant": "#633f06",
+            "surface-base": "#F6F4FA",
+            "surface-container-low": "#f8f1ff",
+            "on-primary-container": "#ba9cf8",
+            "text-secondary": "#5E5873",
+            "background": "#fdf7ff",
+            "on-primary-fixed": "#25005a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#52358a",
+            "tertiary-fixed-dim": "#f3bd7a",
+            "primary": "#34146c",
+            "tertiary-fixed": "#ffddb7",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#eaddff",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-secondary-container": "#6f4e00",
+            "surface-container": "#f2ebff",
+            "outline": "#7b7582",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e7dff8",
+            "success": "#1E8E3E",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#e7dff8",
+            "secondary-fixed-dim": "#fabc3e",
+            "on-secondary-fixed": "#271900",
+            "danger": "#C5221F",
+            "surface-dim": "#ded6ef",
+            "inverse-surface": "#322e41",
+            "surface-container-high": "#ede4fe",
+            "on-background": "#1d192b",
+            "secondary": "#7c5800",
+            "inverse-primary": "#d2bbff",
+            "primary-container": "#4b2e83",
+            "secondary-container": "#fdbf40",
+            "surface-tint": "#6b4ea4",
+            "warning": "#E37400",
+            "on-error": "#ffffff",
+            "primary-hover": "#3A2268",
+            "surface-bright": "#fdf7ff",
+            "inverse-on-surface": "#f5eeff",
+            "primary-fixed-dim": "#d2bbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-lg": "1.5rem",
+            "margin-lg": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 32px rgba(31, 27, 45, 0.06);
+    }
+    .ambient-mesh {
+      background-color: #F6F4FA;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(75, 46, 131, 0.09) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(224, 165, 38, 0.10) 0px, transparent 45%),
+        radial-gradient(at 80% 85%, rgba(75, 46, 131, 0.07) 0px, transparent 50%);
+    }
+    @keyframes scanline {
+      0% { transform: translateY(0%); opacity: 0.3; }
+      50% { transform: translateY(180px); opacity: 1; }
+      100% { transform: translateY(0%); opacity: 0.3; }
+    }
+    .animate-scanline {
+      animation: scanline 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="ambient-mesh text-on-surface min-h-screen antialiased">
+<!-- SideNavBar (Persistent Desktop/Tablet) -->
+<aside class="fixed left-0 top-0 h-screen rounded-r-xl w-64 p-4 z-40 flex flex-col justify-between bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-md dark:shadow-none">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="qr_code_2">qr_code_2</span>
+</div>
+<div>
+<div class="text-title-md font-title-md font-bold text-primary dark:text-inverse-primary tracking-tight">UiTM ePinjam</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Operasi Kaunter</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] bg-primary-fixed/60 text-primary dark:text-inverse-primary font-bold hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#papan-pemuka">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md">Papan Pemuka</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#giliran-kelulusan">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-label-md font-label-md">Giliran Kelulusan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#imbasan-qr">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="text-label-md font-label-md">Imbasan QR Kaunter</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#senarai-lewat">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="text-label-md font-label-md">Senarai Lewat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#insiden">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+<span class="text-label-md font-label-md">Insiden</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tabs -->
+<div class="space-y-1.5 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#tetapan">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Tetapan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg min-h-[44px] text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#log-keluar">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Log Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 w-full px-6 py-3 flex justify-between items-center bg-surface-container-lowest/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-md dark:shadow-none">
+<!-- Left: Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Cari no. rujukan, pelajar, atau peralatan..." type="text"/>
+</div>
+</div>
+<!-- Right: Badges, Toggle, Icons, Avatar -->
+<div class="flex items-center gap-3">
+<!-- Unit Badge -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm min-h-[36px]">
+<span class="material-symbols-outlined text-[16px]" data-icon="apartment">apartment</span>
+          PTAR / HEP
+        </span>
+<!-- MOD DEMO Badge -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm min-h-[36px]">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+          MOD DEMO
+        </span>
+<!-- BM / EN Toggle -->
+<button class="px-3 py-2 rounded-lg min-h-[44px] bg-surface-container-lowest/80 border border-outline-variant/50 text-primary font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+          BM / EN
+        </button>
+<!-- Notification Bell -->
+<button aria-label="Notifikasi" class="relative p-2.5 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-danger"></span>
+</button>
+<!-- Officer Avatar -->
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed shadow-sm" data-alt="Professional corporate portrait of a Malaysian university equipment officer in smart formal attire, warm natural studio lighting, clean soft lavender-tinted background matching a modern glassmorphism institutional dashboard aesthetic with deep purple and gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlUTsYow1_J9KhI7b7QB-C5o46OQHBiogrkTsEK_G1nsr33H5zq30Ov9Zlo0fWqBMyi86cL_gp2l0aCxYypj4nYRRbfGFdSq00Nt-IiEbvz6rp0XC1hk7o434ofQoy03oAk6_4fg346SHnQjkJvFqFm3y-yITBt403m_FviMmTQQPDlpXTVSrqorbyvuoNM02RnqMB6nrU1Q24rZoUdLyw0tABens6Egzt6SL2gYQ"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-6 lg:p-8 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Papan Pemuka Pegawai &amp; Operasi Kaunter</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Pantau kelulusan tempahan, serahan QR, dan pemulangan peralatan secara langsung.</p>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant bg-surface-container-lowest/75 px-3 py-2 rounded-lg border border-outline-variant/40">
+<span class="material-symbols-outlined text-[18px] text-success" data-icon="check_circle">check_circle</span>
+<span>Kaunter PTAR Aktif • Kemas kini automatik</span>
+</div>
+</div>
+<!-- Top KPI Row (4 Frosted Glass Cards) -->
+<section aria-label="Ringkasan Operasi Hari Ini" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Pengambilan Hari Ini</p>
+<p class="text-headline-lg font-headline-lg text-primary mt-1">5</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/80 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Pemulangan Hari Ini</p>
+<p class="text-headline-lg font-headline-lg text-primary mt-1">3</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/80 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="assignment_return">assignment_return</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Menunggu Kelulusan</p>
+<p class="text-headline-lg font-headline-lg text-warning mt-1">4</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/80 text-warning flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<!-- KPI 4 (Red Accent) -->
+<div class="glass-card rounded-xl p-5 flex items-center justify-between border-danger/30">
+<div>
+<p class="text-label-md font-label-md text-danger">Lewat Pulang</p>
+<p class="text-headline-lg font-headline-lg text-danger mt-1">2</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container text-danger flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Layout (65% Left / 35% Right) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column (65% -> 8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Giliran Kelulusan (Approval Queue) -->
+<div class="glass-card rounded-xl p-6" id="giliran-kelulusan">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Giliran Kelulusan</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Disusun mengikut tahap segera dan pematuhan SLA</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-primary text-label-sm font-label-sm">4 Permohonan</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 text-label-sm font-label-sm text-on-surface-variant">
+<th class="py-3 pr-4">No. Rujukan</th>
+<th class="py-3 pr-4">Pemohon</th>
+<th class="py-3 pr-4">Peralatan</th>
+<th class="py-3 pr-4">Tarikh Guna</th>
+<th class="py-3 pr-4">Status SLA</th>
+<th class="py-3 text-right">Tindakan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-sm font-body-sm">
+<!-- Row 1: Urgent Red >72j -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-primary">BK-2026-000015</td>
+<td class="py-3.5 pr-4">Aiman</td>
+<td class="py-3.5 pr-4">Sistem PA</td>
+<td class="py-3.5 pr-4">12 Dis</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-danger text-label-sm font-label-sm">
+                        SLA Merah &gt;72j
+                      </span>
+</td>
+<td class="py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000015', 'diluluskan')" type="button">
+                          Luluskan
+                        </button>
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest border border-danger/40 text-danger hover:bg-error-container/40 text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000015', 'ditolak')" type="button">
+                          Tolak
+                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Amber 48j -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-primary">BK-2026-000018</td>
+<td class="py-3.5 pr-4">Nurul Huda</td>
+<td class="py-3.5 pr-4">Projektor LCD</td>
+<td class="py-3.5 pr-4">13 Dis</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-warning text-label-sm font-label-sm">
+                        Amaran 48j
+                      </span>
+</td>
+<td class="py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000018', 'diluluskan')" type="button">
+                          Luluskan
+                        </button>
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest border border-danger/40 text-danger hover:bg-error-container/40 text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000018', 'ditolak')" type="button">
+                          Tolak
+                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Green <24j -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-primary">BK-2026-000021</td>
+<td class="py-3.5 pr-4">Faris Hakim</td>
+<td class="py-3.5 pr-4">Kamera DSLR</td>
+<td class="py-3.5 pr-4">14 Dis</td>
+<td class="py-3.5 pr-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success text-label-sm font-label-sm">
+                        Hijau &lt;24j
+                      </span>
+</td>
+<td class="py-3.5 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000021', 'diluluskan')" type="button">
+                          Luluskan
+                        </button>
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest border border-danger/40 text-danger hover:bg-error-container/40 text-label-sm font-label-sm active:scale-95 transition-all" onclick="handleQueueAction('BK-2026-000021', 'ditolak')" type="button">
+                          Tolak
+                        </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Senarai Lewat Pulang -->
+<div class="glass-card rounded-xl p-6" id="senarai-lewat">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Senarai Lewat Pulang</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Tindakan susulan diperlukan untuk pemulangan tertunggak</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-danger text-label-sm font-label-sm">2 Kes Lewat</span>
+</div>
+<div class="space-y-3">
+<!-- Overdue Item 1 -->
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-lowest/80 border border-danger/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container text-danger flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface font-semibold">Siti Aisyah • Mikrofon Tanpa Wayar</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">No. Telefon: 012-345 6789</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-error-container text-danger text-label-sm font-label-sm">3 Hari Lewat</span>
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest border border-outline-variant text-primary hover:bg-surface-container-high text-label-sm font-label-sm active:scale-95 transition-all" onclick="showToast('Peringatan SMS dihantar kepada Siti Aisyah (012-345 6789)')" type="button">
+                    Hantar Peringatan
+                  </button>
+</div>
+</div>
+<!-- Overdue Item 2 -->
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-lowest/80 border border-danger/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container text-danger flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface font-semibold">Muhammad Danial • Tripod Manfrotto</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">No. Telefon: 019-876 5432</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-error-container text-danger text-label-sm font-label-sm">1 Hari Lewat</span>
+<button class="px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest border border-outline-variant text-primary hover:bg-surface-container-high text-label-sm font-label-sm active:scale-95 transition-all" onclick="showToast('Peringatan SMS dihantar kepada Muhammad Danial (019-876 5432)')" type="button">
+                    Hantar Peringatan
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (35% -> 4 cols) -->
+<aside class="lg:col-span-4 glass-card rounded-xl p-6 space-y-5" id="imbasan-qr">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Kaunter Imbasan QR (Serahan &amp; Pulangan)</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Imbas kod QR pelajar atau masukkan kod rujukan</p>
+</div>
+<!-- Camera QR Scanner Viewfinder Placeholder -->
+<div class="relative rounded-xl overflow-hidden bg-inverse-surface h-52 flex flex-col items-center justify-center border border-primary/30">
+<div class="absolute inset-x-6 top-3 h-0.5 bg-secondary-container shadow-[0_0_12px_#fdbf40] animate-scanline"></div>
+<div class="w-36 h-36 border-2 border-secondary-container/80 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-inverse-primary text-[48px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+</div>
+<p class="text-label-sm font-label-sm text-inverse-on-surface/80 mt-3">Arahkan QR Pelajar ke Kamera</p>
+</div>
+<!-- Manual Code Input -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface" for="manual-code">Masukkan Kod 6-Digit / No. Rujukan</label>
+<div class="flex gap-2">
+<input class="flex-1 min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="manual-code" placeholder="Contoh: BK-2026-000015" type="text"/>
+<button class="px-4 min-h-[44px] rounded-lg bg-surface-container-high text-primary font-label-md text-label-md hover:bg-primary-fixed active:scale-95 transition-all" onclick="showToast('Rekod kaunter dimuatkan untuk semakan.')" type="button">
+                Cari
+              </button>
+</div>
+</div>
+<!-- Active Checklist Preview -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/85 border border-outline-variant/50 space-y-3">
+<p class="text-label-md font-label-md text-primary font-semibold">Semakan Kaunter:</p>
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input checked="" class="w-5 h-5 rounded text-primary-container focus:ring-primary-container border-outline" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">Sahkan ID Pelajar</span>
+</label>
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input checked="" class="w-5 h-5 rounded text-primary-container focus:ring-primary-container border-outline" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">Kuantiti ×1</span>
+</label>
+<label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+<input class="w-5 h-5 rounded text-primary-container focus:ring-primary-container border-outline" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-on-surface">Keadaan Baik</span>
+</label>
+</div>
+<!-- Confirm Button -->
+<button class="w-full min-h-[44px] py-3 px-4 rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all" onclick="showToast('Serahan berjaya disahkan dan direkodkan!')" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Sahkan Serahan</span>
+</button>
+</aside>
+</section>
+</main>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface text-body-sm font-body-sm shadow-lg" id="toast"></div>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function handleQueueAction(ref, status) {
+      showToast('Permohonan ' + ref + ' telah ' + status + '.');
+    }
+  </script>
+</body></html>

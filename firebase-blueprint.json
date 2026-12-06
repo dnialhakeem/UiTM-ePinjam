@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global UiTM ePinjam application configuration stored at config/app.",
+      "type": "object",
+      "properties": {
+        "demoMode": {
+          "type": "boolean",
+          "description": "Whether demo mode bypasses strict UiTM domain restriction."
+        },
+        "allowedDomains": {
+          "type": "array",
+          "description": "Allowed institutional email domains when demoMode is false."
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "enum": ["BM", "EN"],
+          "maxLength": 4
+        },
+        "fridayBreakStart": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "maxLength": 5
+        },
+        "fridayBreakEnd": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "maxLength": 5
+        },
+        "slaAmberHours": {
+          "type": "number"
+        },
+        "slaRedHours": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "demoMode",
+        "allowedDomains",
+        "defaultLanguage",
+        "fridayBreakStart",
+        "fridayBreakEnd",
+        "slaAmberHours",
+        "slaRedHours",
+        "updatedAt"
+      ]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Managing unit or campus organization (e.g. PTAR, HEP, Pusat Sukan, FSKM).",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["UNIT", "FACULTY", "CLUB"]
+        },
+        "counterLocation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "name", "type", "active", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Equipment category metadata and endorsement policy.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "nameBM": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "nameEN": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "requiresAdvisor": {
+          "type": "boolean"
+        },
+        "requiresSpecialApproval": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "code",
+        "nameBM",
+        "nameEN",
+        "requiresAdvisor",
+        "requiresSpecialApproval",
+        "active",
+        "sortOrder"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with role, institutional details, and completion status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["STUDENT", "ADVISOR", "OFFICER", "ORG_ADMIN"]
+        },
+        "organizationId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "studentOrStaffId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "facultyOrClub": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["BM", "EN"]
+        },
+        "profileCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "preferredLang",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Pre-assigned institutional roles keyed by lowercase user email.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["STUDENT", "ADVISOR", "OFFICER", "ORG_ADMIN"]
+        },
+        "organizationId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "assignedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "organizationId", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Application configuration documents including config/app."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Campus units, faculties, and clubs."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Equipment category definitions and rule flags."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles keyed by Firebase Auth UID."
+    },
+    "/roleAssignments/{email}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Pre-provisioned role assignments keyed by lowercase email."
+    }
+  }
+}

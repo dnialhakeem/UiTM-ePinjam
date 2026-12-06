@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Butiran Peralatan — UiTM ePinjam</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#3d2400",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1d192b",
+            "tertiary-container": "#5b3800",
+            "on-surface-variant": "#494551",
+            "surface": "#fdf7ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdea8",
+            "outline-variant": "#cbc4d2",
+            "on-tertiary-container": "#d5a262",
+            "on-tertiary-fixed-variant": "#633f06",
+            "surface-base": "#F6F4FA",
+            "surface-container-low": "#f8f1ff",
+            "on-primary-container": "#ba9cf8",
+            "text-secondary": "#5E5873",
+            "background": "#fdf7ff",
+            "on-primary-fixed": "#25005a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#52358a",
+            "tertiary-fixed-dim": "#f3bd7a",
+            "primary": "#34146c",
+            "tertiary-fixed": "#ffddb7",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#eaddff",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-secondary-container": "#6f4e00",
+            "surface-container": "#f2ebff",
+            "outline": "#7b7582",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e7dff8",
+            "success": "#1E8E3E",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#e7dff8",
+            "secondary-fixed-dim": "#fabc3e",
+            "on-secondary-fixed": "#271900",
+            "danger": "#C5221F",
+            "surface-dim": "#ded6ef",
+            "inverse-surface": "#322e41",
+            "surface-container-high": "#ede4fe",
+            "on-background": "#1d192b",
+            "secondary": "#7c5800",
+            "inverse-primary": "#d2bbff",
+            "primary-container": "#4b2e83",
+            "secondary-container": "#fdbf40",
+            "surface-tint": "#6b4ea4",
+            "warning": "#E37400",
+            "on-error": "#ffffff",
+            "primary-hover": "#3A2268",
+            "surface-bright": "#fdf7ff",
+            "inverse-on-surface": "#f5eeff",
+            "primary-fixed-dim": "#d2bbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-lg": "1.5rem",
+            "margin-lg": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-canvas {
+      background-color: #F6F4FA;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(75, 46, 131, 0.09) 0px, transparent 50%),
+        radial-gradient(at 90% 25%, rgba(224, 165, 38, 0.10) 0px, transparent 45%),
+        radial-gradient(at 50% 85%, rgba(186, 156, 248, 0.12) 0px, transparent 55%);
+    }
+    .glass-card {
+      box-shadow: 0 8px 32px rgba(31, 27, 45, 0.06);
+    }
+    .glass-bar {
+      box-shadow: 0 -8px 32px rgba(31, 27, 45, 0.08);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="ambient-canvas text-on-surface font-body-md text-body-md min-h-screen pb-28 antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-2 bg-surface-container-lowest/75 backdrop-blur-md shadow-md">
+<div class="flex items-center gap-2">
+<button aria-label="Kembali" class="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-primary hover:bg-surface-container active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Butiran Peralatan</h1>
+</div>
+<!-- BM / EN Toggle -->
+<div class="flex items-center bg-surface-container rounded-full p-1 min-h-[44px]">
+<button class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm transition-all duration-200" id="btn-bm" type="button">BM</button>
+<button class="px-3 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-all duration-200" id="btn-en" type="button">EN</button>
+</div>
+</header>
+<main class="max-w-md mx-auto px-margin py-space-md flex flex-col gap-space-md">
+<!-- Hero Frosted Glass Card -->
+<section class="glass-card bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="relative overflow-hidden rounded-xl">
+<img class="w-full h-48 object-cover rounded-xl" data-alt="A sleek portable PA speaker system with two wireless microphones and sturdy tripod stands arranged neatly inside a bright, modern university audiovisual studio. Soft natural daylight illuminates the matte black speaker grille and brushed aluminum details, set against a clean lavender-tinted white backdrop with subtle purple and gold ambient accents, matching a glassmorphic corporate-academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALybtOlKvnS9o-ZBatsV_T4jI3ABf_CZbGLRmpAxRU-4KPRXuRBjMdVIw-tZ0TomjtgHXobXW-fZHYwx3rfIgKpph2NrPJo3z81MPBhbAbfn0akHIJAGHa_prhwi_BoNnvBCa70AuyDsiiMi_jKzpYk7yxIbyylRyKKkC3r3v4a70nkp_bLsiUJN_Ey4RAweIWVvqvWmGTO_cb3xga1u9cuGWHFx9ikWfoJ_RH7o8"/>
+<div class="absolute top-3 right-3 bg-success/15 backdrop-blur-md border border-surface-container-lowest/60 text-success px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-label-sm text-label-sm">Tersedia: 3 / 5 unit</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+<span>PTAR · Kategori AV</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sistem PA Mudah Alih</h2>
+</div>
+</section>
+<!-- Spesifikasi Section -->
+<section class="glass-card bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="font-title-md text-title-md text-on-surface">Spesifikasi</h3>
+</div>
+<ul class="flex flex-col gap-space-sm">
+<li class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">speaker</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Pembesar suara 500W</span>
+</li>
+<li class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">2 Mikrofon Tanpa Wayar</span>
+</li>
+<li class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">cable</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Kabel XLR &amp; Stand</span>
+</li>
+</ul>
+</section>
+<!-- Peraturan Pinjaman Section -->
+<section class="glass-card bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary">gavel</span>
+<h3 class="font-title-md text-title-md text-on-surface">Peraturan Pinjaman</h3>
+</div>
+<div class="grid grid-cols-1 gap-space-sm">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary">Had Tempoh</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Maksimum 3 hari</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-warning/10">
+<span class="material-symbols-outlined text-[20px] text-warning mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-warning">Endorsan Penasihat</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Diperlukan (Kategori AV)</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<span class="material-symbols-outlined text-[20px] text-success mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary">Kelulusan Khas</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Tidak perlu</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5">hourglass_top</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-text-secondary">Masa Menunggu</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Minima 48 jam</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Monthly Availability Calendar -->
+<section class="glass-card bg-surface-container-lowest/75 backdrop-blur-md border border-surface-container-lowest/60 rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<h3 class="font-title-md text-title-md text-on-surface">Kalendar Ketersediaan — Disember 2026</h3>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-3 text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+<span class="text-on-surface-variant">3–5 unit</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+<span class="text-on-surface-variant">1–2 unit</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-danger"></span>
+<span class="text-on-surface-variant">0 unit</span>
+</div>
+</div>
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 gap-1 text-center font-label-sm text-label-sm text-text-secondary">
+<div>Isn</div>
+<div>Sel</div>
+<div>Rab</div>
+<div>Kha</div>
+<div>Jum</div>
+<div>Sab</div>
+<div>Aha</div>
+</div>
+<!-- Calendar Grid (Dec 2026 starts on Tuesday) -->
+<div class="grid grid-cols-7 gap-1.5" id="calendar-grid">
+<!-- Empty cell for Monday -->
+<div class="min-h-[44px]"></div>
+</div>
+<!-- Selected Date Info -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary-fixed/50 text-primary font-label-md text-label-md" id="selected-date-info">
+<span>Pilih tarikh untuk semak baki unit</span>
+<span class="material-symbols-outlined text-[18px]">touch_app</span>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Glass Bar -->
+<div class="glass-bar fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md px-4 py-3">
+<div class="max-w-md mx-auto flex items-center justify-between gap-3">
+<!-- Quantity Selector -->
+<div class="flex items-center gap-1 bg-surface-container rounded-lg p-1 min-h-[44px]">
+<button aria-label="Kurangkan kuantiti" class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-primary hover:bg-surface-container-high active:scale-[0.95] transition-all" id="qty-minus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="px-2 font-label-md text-label-md text-on-surface whitespace-nowrap" id="qty-label">Kuantiti: 1</span>
+<button aria-label="Tambah kuantiti" class="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-primary hover:bg-surface-container-high active:scale-[0.95] transition-all" id="qty-plus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Primary Action Button -->
+<button class="flex-1 min-h-[44px] bg-primary-container hover:bg-primary-hover text-on-primary rounded-lg px-4 py-2.5 font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all duration-200 shadow-md" id="add-to-list-btn" type="button">
+<span>+ Tambah ke Senarai</span>
+</button>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
+<span id="toast-msg">Ditambah ke senarai pinjaman</span>
+</div>
+<script>
+    // Availability data for December 2026 (1..31)
+    const availability = {
+      1: 5, 2: 5, 3: 4, 4: 3, 5: 2, 6: 2,
+      7: 4, 8: 3, 9: 1, 10: 0, 11: 0, 12: 1, 13: 3,
+      14: 5, 15: 4, 16: 3, 17: 2, 18: 0, 19: 1, 20: 3,
+      21: 4, 22: 5, 23: 3, 24: 2, 25: 2, 26: 4, 27: 5,
+      28: 3, 29: 1, 30: 0, 31: 3
+    };
+
+    const grid = document.getElementById('calendar-grid');
+    const selectedInfo = document.getElementById('selected-date-info');
+    let selectedBtn = null;
+
+    for (let day = 1; day <= 31; day++) {
+      const qty = availability[day];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+
+      let colorClasses = '';
+      if (qty >= 3) {
+        colorClasses = 'bg-success/15 text-success hover:bg-success/25';
+      } else if (qty >= 1) {
+        colorClasses = 'bg-warning/15 text-warning hover:bg-warning/25';
+      } else {
+        colorClasses = 'bg-danger/15 text-danger opacity-75 cursor-not-allowed';
+      }
+
+      btn.className = `min-h-[44px] rounded-lg flex flex-col items-center justify-center p-1 transition-all duration-150 ${colorClasses}`;
+      btn.innerHTML = `
+        <span class="font-label-md text-label-md leading-none">${day}</span>
+        <span class="font-label-sm text-label-sm leading-none mt-1">${qty}</span>
+      `;
+
+      btn.addEventListener('click', () => {
+        if (selectedBtn) {
+          selectedBtn.classList.remove('ring-2', 'ring-primary');
+        }
+        btn.classList.add('ring-2', 'ring-primary');
+        selectedBtn = btn;
+        selectedInfo.innerHTML = `
+          <span>${day} Disember 2026: <strong>${qty} unit tersedia</strong></span>
+          <span class="material-symbols-outlined text-[18px]">event_available</span>
+        `;
+      });
+
+      grid.appendChild(btn);
+    }
+
+    // Quantity selector logic
+    let qty = 1;
+    const maxQty = 3;
+    const qtyLabel = document.getElementById('qty-label');
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      if (qty > 1) {
+        qty--;
+        qtyLabel.textContent = `Kuantiti: ${qty}`;
+      }
+    });
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      if (qty < maxQty) {
+        qty++;
+        qtyLabel.textContent = `Kuantiti: ${qty}`;
+      }
+    });
+
+    // Add to list toast
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    document.getElementById('add-to-list-btn').addEventListener('click', () => {
+      toastMsg.textContent = `${qty} unit Sistem PA Mudah Alih ditambah ke senarai`;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    });
+  </script>
+</body></html>

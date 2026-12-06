@@ -1,0 +1,296 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Primitive Helpers ─────────────────────────────────────────────
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function authEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailKey(emailKey) {
+      return emailKey is string
+        && emailKey.size() >= 5
+        && emailKey.size() <= 160
+        && emailKey.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && authEmailLower() == 'dnialhakeem@gmail.com';
+    }
+
+    function callerUserPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasCallerProfile() {
+      return isSignedIn() && exists(callerUserPath());
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerified() && hasCallerProfile() && get(callerUserPath()).data.role == 'ORG_ADMIN');
+    }
+
+    function isOfficerOrAdmin() {
+      return isAdmin()
+        || (isVerified() && hasCallerProfile() && get(callerUserPath()).data.role == 'OFFICER');
+    }
+
+    function isValidRole(r) {
+      return r in ['STUDENT', 'ADVISOR', 'OFFICER', 'ORG_ADMIN'];
+    }
+
+    function isValidLang(l) {
+      return l in ['BM', 'EN'];
+    }
+
+    // ── Validation Blueprints ─────────────────────────────────────────
+    function isValidAppConfig(data) {
+      return data.keys().hasAll([
+          'demoMode', 'allowedDomains', 'defaultLanguage',
+          'fridayBreakStart', 'fridayBreakEnd', 'slaAmberHours', 'slaRedHours', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'demoMode', 'allowedDomains', 'defaultLanguage',
+          'fridayBreakStart', 'fridayBreakEnd', 'slaAmberHours', 'slaRedHours', 'updatedBy', 'updatedAt'
+        ])
+        && data.demoMode is bool
+        && data.allowedDomains is list
+        && data.allowedDomains.size() >= 1
+        && data.allowedDomains.size() <= 10
+        && data.allowedDomains[0] is string
+        && data.allowedDomains[0].size() <= 64
+        && isValidLang(data.defaultLanguage)
+        && data.fridayBreakStart is string
+        && data.fridayBreakStart.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.fridayBreakEnd is string
+        && data.fridayBreakEnd.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && data.slaAmberHours is number && data.slaAmberHours >= 1 && data.slaAmberHours <= 240
+        && data.slaRedHours is number && data.slaRedHours >= 1 && data.slaRedHours <= 480
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 128))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidOrganization(data) {
+      return data.keys().hasAll(['code', 'name', 'type', 'active', 'createdAt'])
+        && data.keys().hasOnly(['code', 'name', 'type', 'counterLocation', 'active', 'createdAt'])
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 24 && data.code.matches('^[A-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.type in ['UNIT', 'FACULTY', 'CLUB']
+        && (!('counterLocation' in data) || (data.counterLocation is string && data.counterLocation.size() <= 120))
+        && data.active is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll([
+          'code', 'nameBM', 'nameEN', 'requiresAdvisor', 'requiresSpecialApproval', 'active', 'sortOrder'
+        ])
+        && data.keys().hasOnly([
+          'code', 'nameBM', 'nameEN', 'requiresAdvisor', 'requiresSpecialApproval', 'active', 'sortOrder'
+        ])
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 32
+        && data.nameBM is string && data.nameBM.size() >= 2 && data.nameBM.size() <= 64
+        && data.nameEN is string && data.nameEN.size() >= 2 && data.nameEN.size() <= 64
+        && data.requiresAdvisor is bool
+        && data.requiresSpecialApproval is bool
+        && data.active is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'role', 'preferredLang', 'profileCompleted', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'role', 'organizationId', 'studentOrStaffId',
+          'phone', 'facultyOrClub', 'preferredLang', 'profileCompleted', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && isValidRole(data.role)
+        && (!('organizationId' in data) || (data.organizationId is string && data.organizationId.size() <= 64))
+        && (!('studentOrStaffId' in data) || (data.studentOrStaffId is string && data.studentOrStaffId.size() <= 40))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+        && (!('facultyOrClub' in data) || (data.facultyOrClub is string && data.facultyOrClub.size() <= 100))
+        && isValidLang(data.preferredLang)
+        && data.profileCompleted is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidRoleAssignment(data) {
+      return data.keys().hasAll(['email', 'role', 'organizationId', 'active', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'organizationId', 'active', 'assignedBy', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && isValidRole(data.role)
+        && data.organizationId is string && data.organizationId.size() >= 1 && data.organizationId.size() <= 64
+        && data.active is bool
+        && (!('assignedBy' in data) || (data.assignedBy is string && data.assignedBy.size() <= 128))
+        && data.createdAt is timestamp;
+    }
+
+    // ── Role Assignment Verification Helper for First-Login Creation ──
+    function assignedRoleMatches(emailLower, requestedRole) {
+      let assignmentPath = /databases/$(database)/documents/roleAssignments/$(emailLower);
+      return (requestedRole == 'STUDENT' && !exists(assignmentPath))
+        || (exists(assignmentPath)
+            && get(assignmentPath).data.active == true
+            && get(assignmentPath).data.role == requestedRole);
+    }
+
+    // ── Collection: config (e.g. config/app) ──────────────────────────
+    match /config/{configId} {
+      allow get: if isValidId(configId) && configId == 'app';
+      allow list: if isOfficerOrAdmin();
+      allow create: if isValidId(configId)
+        && isAdmin()
+        && isValidAppConfig(incoming());
+      allow update: if isValidId(configId)
+        && isAdmin()
+        && isValidAppConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'demoMode', 'allowedDomains', 'defaultLanguage',
+          'fridayBreakStart', 'fridayBreakEnd', 'slaAmberHours', 'slaRedHours', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // ── Collection: organizations ─────────────────────────────────────
+    match /organizations/{orgId} {
+      allow get: if isSignedIn() && isValidId(orgId) && (existing().active == true || isAdmin());
+      allow list: if isSignedIn() && (existing().active == true || isAdmin());
+      allow create: if isValidId(orgId)
+        && isAdmin()
+        && isValidOrganization(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(orgId)
+        && isAdmin()
+        && isValidOrganization(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'name', 'type', 'counterLocation', 'active'
+        ]);
+      allow delete: if isValidId(orgId) && isAdmin();
+    }
+
+    // ── Collection: categories ────────────────────────────────────────
+    match /categories/{categoryId} {
+      allow get: if isSignedIn() && isValidId(categoryId) && (existing().active == true || isAdmin());
+      allow list: if isSignedIn() && (existing().active == true || isAdmin());
+      allow create: if isValidId(categoryId)
+        && isAdmin()
+        && isValidCategory(incoming());
+      allow update: if isValidId(categoryId)
+        && isAdmin()
+        && isValidCategory(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'nameBM', 'nameEN', 'requiresAdvisor', 'requiresSpecialApproval', 'active', 'sortOrder'
+        ]);
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    // ── Collection: users (PII protected) ─────────────────────────────
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isOfficerOrAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isOfficerOrAdmin());
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().email.lower() == authEmailLower()
+        && incoming().createdAt == request.time
+        && (
+          isBootstrappedAdmin()
+          || (isVerified() && assignedRoleMatches(authEmailLower(), incoming().role))
+        );
+
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Tier 1: ORG_ADMIN can update role, organization, and profile fields
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'role', 'organizationId', 'studentOrStaffId',
+            'phone', 'facultyOrClub', 'preferredLang', 'profileCompleted', 'updatedAt'
+          ]))
+          ||
+          // Tier 2: Owner self-completion / profile update (RBAC role immutable)
+          (isOwner(userId)
+            && isVerified()
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'organizationId', 'studentOrStaffId',
+              'phone', 'facultyOrClub', 'preferredLang', 'profileCompleted', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if false;
+    }
+
+    // ── Collection: roleAssignments/{email} ───────────────────────────
+    match /roleAssignments/{emailKey} {
+      allow get: if isValidEmailKey(emailKey)
+        && isSignedIn()
+        && (
+          (isVerified() && authEmailLower() == emailKey)
+          || isAdmin()
+        );
+      allow list: if isSignedIn()
+        && (
+          (isVerified() && existing().email == authEmailLower())
+          || isAdmin()
+        );
+
+      allow create: if isValidEmailKey(emailKey)
+        && isAdmin()
+        && isValidRoleAssignment(incoming())
+        && incoming().email == emailKey
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidEmailKey(emailKey)
+        && isAdmin()
+        && isValidRoleAssignment(incoming())
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'role', 'organizationId', 'active', 'assignedBy'
+        ]);
+
+      allow delete: if isValidEmailKey(emailKey) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Log Masuk — UiTM ePinjam</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#3d2400",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1d192b",
+            "tertiary-container": "#5b3800",
+            "on-surface-variant": "#494551",
+            "surface": "#fdf7ff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdea8",
+            "outline-variant": "#cbc4d2",
+            "on-tertiary-container": "#d5a262",
+            "on-tertiary-fixed-variant": "#633f06",
+            "surface-base": "#F6F4FA",
+            "surface-container-low": "#f8f1ff",
+            "on-primary-container": "#ba9cf8",
+            "text-secondary": "#5E5873",
+            "background": "#fdf7ff",
+            "on-primary-fixed": "#25005a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#52358a",
+            "tertiary-fixed-dim": "#f3bd7a",
+            "primary": "#34146c",
+            "tertiary-fixed": "#ffddb7",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#eaddff",
+            "on-secondary-fixed-variant": "#5e4200",
+            "on-secondary-container": "#6f4e00",
+            "surface-container": "#f2ebff",
+            "outline": "#7b7582",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e7dff8",
+            "success": "#1E8E3E",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-variant": "#e7dff8",
+            "secondary-fixed-dim": "#fabc3e",
+            "on-secondary-fixed": "#271900",
+            "danger": "#C5221F",
+            "surface-dim": "#ded6ef",
+            "inverse-surface": "#322e41",
+            "surface-container-high": "#ede4fe",
+            "on-background": "#1d192b",
+            "secondary": "#7c5800",
+            "inverse-primary": "#d2bbff",
+            "primary-container": "#4b2e83",
+            "secondary-container": "#fdbf40",
+            "surface-tint": "#6b4ea4",
+            "warning": "#E37400",
+            "on-error": "#ffffff",
+            "primary-hover": "#3A2268",
+            "surface-bright": "#fdf7ff",
+            "inverse-on-surface": "#f5eeff",
+            "primary-fixed-dim": "#d2bbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-lg": "1.5rem",
+            "margin-lg": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-base text-on-surface min-h-screen relative overflow-x-hidden antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- Ambient Mesh Gradients -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="absolute -top-24 -left-20 w-80 h-80 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-72 h-72 rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+</div>
+<!-- Visible MOD DEMO Ribbon -->
+<div class="w-full bg-secondary-container text-on-secondary-fixed py-1.5 px-4 flex items-center justify-center gap-2 shadow-sm relative z-50">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">science</span>
+<span class="font-label-sm text-label-sm tracking-wide">MOD DEMO — Persekitaran Simulasi UiTM ePinjam</span>
+</div>
+<!-- TopAppBar (Shell Border Ban: no border-b, uses shadow-md) -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-2.5 bg-surface-container-lowest/75 backdrop-blur-md shadow-md">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-extrabold tracking-tight text-primary leading-none">UiTM ePinjam</span>
+<span class="font-label-sm text-label-sm text-text-secondary mt-0.5">Tempahan Peralatan</span>
+</div>
+</div>
+<!-- BM | EN Language Toggle -->
+<div aria-label="Pilih Bahasa" class="flex items-center bg-surface-container-high/80 p-1 rounded-full shadow-inner" role="group">
+<button class="min-h-[36px] px-3 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm transition-all duration-200" id="btn-bm" onclick="setLang('BM')" type="button">
+        BM
+      </button>
+<button class="min-h-[36px] px-3 rounded-full text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-all duration-200" id="btn-en" onclick="setLang('EN')" type="button">
+        EN
+      </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-4 pt-6 pb-10 flex flex-col gap-5">
+<!-- Main Frosted Glass Login Card -->
+<section class="bg-surface-container-lowest/75 backdrop-blur-xl rounded-xl p-6 shadow-lg border border-surface-container-lowest/60">
+<div class="flex flex-col gap-1.5 mb-6">
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold">Log Masuk UiTM ePinjam</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Gunakan emel rasmi <span class="font-semibold text-primary">@student.uitm.edu.my</span> atau <span class="font-semibold text-primary">@uitm.edu.my</span>
+</p>
+</div>
+<!-- Google Sign-In Button -->
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-primary-hover active:scale-[0.98] text-on-primary rounded-lg px-4 py-3 flex items-center justify-center gap-3 font-label-lg text-label-lg shadow-md transition-all duration-200" onclick="showToast('Mengalihkan ke Log Masuk Google Rasmi UiTM...')" type="button">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">passkey</span>
+</span>
+<span>Log Masuk dengan Google</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-3 my-5">
+<div class="h-px flex-1 bg-outline-variant/60"></div>
+<span class="font-label-sm text-label-sm text-text-secondary">atau</span>
+<div class="h-px flex-1 bg-outline-variant/60"></div>
+</div>
+<!-- Email / Password Fallback Link & Toggleable Form -->
+<div class="text-center">
+<button class="min-h-[44px] inline-flex items-center justify-center gap-1.5 text-primary hover:text-primary-hover font-label-md text-label-md underline underline-offset-4 transition-colors" id="toggle-email-btn" onclick="toggleEmailForm()" type="button">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Log masuk menggunakan Emel &amp; Kata Laluan</span>
+</button>
+</div>
+<!-- Hidden Email/Password Fallback Form -->
+<form class="hidden mt-4 pt-4 border-t border-outline-variant/40 flex flex-col gap-3" id="email-fallback-form" onsubmit="handleEmailLogin(event)">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="email-input">Emel Rasmi UiTM</label>
+<input class="w-full min-h-[44px] rounded-lg bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="email-input" placeholder="nama@student.uitm.edu.my" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1" for="password-input">Kata Laluan</label>
+<input class="w-full min-h-[44px] rounded-lg bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="password-input" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="w-full min-h-[44px] bg-surface-container-lowest/80 hover:bg-surface-container border border-primary-container/30 text-primary rounded-lg px-4 py-2.5 font-label-md text-label-md transition-all active:scale-[0.98]" type="submit">
+          Teruskan Log Masuk
+        </button>
+</form>
+</section>
+<!-- Notis Privasi (PDPA) -->
+<section class="bg-surface-container-lowest/60 backdrop-blur-md rounded-xl p-4 border border-surface-container-lowest/50 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h2 class="font-label-md text-label-md text-on-surface font-semibold">Notis Privasi (PDPA)</h2>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Tiada nombor kad pengenalan (IC/NRIC) dikumpul. Maklumat anda hanya digunakan untuk pengurusan tempahan dan pinjaman peralatan rasmi UiTM.
+        </p>
+</div>
+</section>
+<!-- Bottom Section: Mod Demo — Pilih Persona Pantas -->
+<section class="mt-1">
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="font-title-md text-title-md text-primary font-bold">Mod Demo — Pilih Persona Pantas</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">1-Tap</span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<!-- Persona 1: Aiman -->
+<button class="w-full min-h-[44px] text-left bg-surface-container-lowest/75 hover:bg-surface-container-lowest backdrop-blur-md rounded-xl p-3.5 border border-surface-container-lowest/60 shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-between gap-3" onclick="loginPersona('Aiman', 'Pelajar / AJK Kelab')" type="button">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Aiman</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Pelajar / AJK Kelab</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">arrow_forward_ios</span>
+</button>
+<!-- Persona 2: Dr. Hazwani -->
+<button class="w-full min-h-[44px] text-left bg-surface-container-lowest/75 hover:bg-surface-container-lowest backdrop-blur-md rounded-xl p-3.5 border border-surface-container-lowest/60 shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-between gap-3" onclick="loginPersona('Dr. Hazwani', 'Penasihat Program')" type="button">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Dr. Hazwani</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Penasihat Program</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">arrow_forward_ios</span>
+</button>
+<!-- Persona 3: Pn. Norliza -->
+<button class="w-full min-h-[44px] text-left bg-surface-container-lowest/75 hover:bg-surface-container-lowest backdrop-blur-md rounded-xl p-3.5 border border-surface-container-lowest/60 shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-between gap-3" onclick="loginPersona('Pn. Norliza', 'Pegawai Peralatan PTAR')" type="button">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Pn. Norliza</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Pegawai Peralatan PTAR</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">arrow_forward_ios</span>
+</button>
+<!-- Persona 4: Pn. Rohani -->
+<button class="w-full min-h-[44px] text-left bg-surface-container-lowest/75 hover:bg-surface-container-lowest backdrop-blur-md rounded-xl p-3.5 border border-surface-container-lowest/60 shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 flex items-center justify-between gap-3" onclick="loginPersona('Pn. Rohani', 'Ketua Unit / ORG_ADMIN')" type="button">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Pn. Rohani</span>
+<span class="font-body-sm text-body-sm text-text-secondary">Ketua Unit / ORG_ADMIN</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">arrow_forward_ios</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg font-body-sm text-body-sm flex items-center gap-2.5 max-w-[90vw]" id="toast">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>
+<span id="toast-msg">Berjaya</span>
+</div>
+<script>
+    function setLang(lang) {
+      const btnBm = document.getElementById('btn-bm');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'BM') {
+        btnBm.className = 'min-h-[36px] px-3 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm transition-all duration-200';
+        btnEn.className = 'min-h-[36px] px-3 rounded-full text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-all duration-200';
+        showToast('Bahasa Melayu diaktifkan.');
+      } else {
+        btnEn.className = 'min-h-[36px] px-3 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm transition-all duration-200';
+        btnBm.className = 'min-h-[36px] px-3 rounded-full text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-all duration-200';
+        showToast('Mod Demo kekal dalam Bahasa Melayu.');
+      }
+    }
+
+    function toggleEmailForm() {
+      const form = document.getElementById('email-fallback-form');
+      form.classList.toggle('hidden');
+    }
+
+    function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value;
+      showToast('Log masuk sebagai ' + email + '...');
+    }
+
+    function loginPersona(name, role) {
+      showToast('Log masuk pantas: ' + name + ' (' + role + ')');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body></html>
